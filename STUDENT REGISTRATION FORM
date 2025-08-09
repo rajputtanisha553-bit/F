@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sml lang="en">tudent Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    form {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 450px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .gender-options {
+      display: flex;
+      gap: 10px;
+      margin-top: 5px;
+    }
+
+    .gender-options input {
+      width: auto;
+    }
+
+    .checkbox-container {
+      margin-top: 15px;
+    }
+
+    .checkbox-container label {
+      font-weight: normal;
+      display: inline;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #007BFF;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .success {
+      color: green;
+      margin-top: 15px;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<form onsubmit="return showSuccess()">
+  <h2>Student Registration</h2>
+
+  <label for="name">Full Name:</label>
+  <input type="text" id="name" name="name" required minlength="2">
+
+  <label>Gender:</label>
+  <div class="gender-options">
+    <label><input type="radio" name="gender" value="Male" required> Male</label>
+    <label><input type="radio" name="gender" value="Female"> Female</label>
+    <label><input type="radio" name="gender" value="Other"> Other</label>
+  </div>
+
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email" required>
+
+  <label for="contact">Contact Number:</label>
+  <input type="text" id="contact" name="contact" required pattern="[0-9]{10}" placeholder="10-digit number">
+
+  <label for="department">Department:</label>
+  <select id="department" name="department" required>
+    <option value="">--Select Department--</option>
+    <option value="Computer Science">Computer Science</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Mechanical">Mechanical</option>
+    <option value="Civil">Civil</option>
+    <option value="Electrical">Electrical</option>
+  </select>
+
+  <label for="uid">UID:</label>
+  <input type="text" id="uid" name="uid" required pattern="[A-Za-z0-9]{6,}" placeholder="At least 6 characters">
+
+  <label for="father">Father's Name:</label>
+  <input type="text" id="father" name="father" required>
+
+  <label for="mother">Mother's Name:</label>
+  <input type="text" id="mother" name="mother" required>
+
+  <label for="age">Age:</label>
+  <input type="number" id="age" name="age" required min="10" max="100">
+
+  <div class="checkbox-container">
+    <input type="checkbox" id="agree" name="agree" required>
+    <label for="agree">I agree to the terms and conditions</label>
+  </div>
+
+  <button type="submit">Submit</button>
+
+  <div class="success" id="successMsg">✅ Registration successful!</div>
+</form>
+
+<script>
+  function showSuccess() {
+    const checkbox = document.getElementById("agree");
+    if (!checkbox.checked) {
+      alert("You must agree to the terms and conditions.");
+      return false;
+    }
+    document.getElementById("successMsg").style.display = "block";
+    return false; // Prevent real submission
+  }
+</script>
+
+</body>
+</html>
